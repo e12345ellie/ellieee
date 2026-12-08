@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dcecf0">
+  <title>叮咚！我在這｜給心一座小島</title>
+  <style>
+    :root{--ink:#29485a;--blue:#dcecf0;--blue2:#b9d6df;--green:#b8d4ad;--cream:#fbf8ef;--pink:#efc6bd;--yellow:#f4df8c;--white:#fffefa;--shadow:0 12px 32px #31566a18}
+    *{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.65}
+    button,input,textarea{font:inherit} button{cursor:pointer;border:0;border-radius:999px;padding:11px 18px;background:var(--ink);color:white}
+    button.secondary{background:#fff;color:var(--ink);border:1px solid #c6d6d8} button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e7a99d;outline-offset:3px}
+    .wrap{max-width:1100px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .brand{font-weight:850;font-size:1.35rem;letter-spacing:.04em}.brand span{color:#d17c70}
+    .hero{margin:28px 0 22px;padding:34px;border-radius:28px;background:linear-gradient(130deg,#dcecf0,#eef3df);box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:230px;height:170px;border-radius:50%;background:#b8d4ad;right:-40px;bottom:-75px;opacity:.65}
+    h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.2;margin:.2em 0}.hero p{max-width:620px}.eyebrow{font-size:.85rem;letter-spacing:.16em;color:#648292;font-weight:700}
+    .layout{display:grid;grid-template-columns:230px 1fr;gap:22px}.nav{display:flex;flex-direction:column;gap:9px}
+    .nav button{border-radius:15px;text-align:left;background:#fff;color:var(--ink);border:1px solid #e4e8df}.nav button.active{background:var(--ink);color:white}
+    main{min-width:0}.panel{display:none;background:var(--white);border:1px solid #ece9df;border-radius:24px;padding:25px;box-shadow:var(--shadow)}.panel.active{display:block}
+    h2{margin-top:0;font-size:1.55rem}.muted{color:#71838a}.cardgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .mini{padding:18px;border-radius:18px;background:#f3f7f2;border:1px solid #e4ebdf}.mini h3{margin:.1em 0 .4em}
+    .mood{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.mood button{background:#f4eee3;color:var(--ink);border:2px solid transparent;font-size:1.15rem}.mood button.chosen{border-color:#d17c70;background:#fff1eb}
+    .scale{display:flex;gap:8px;flex-wrap:wrap}.scale button{width:42px;height:42px;padding:0;background:#e8f0ec;color:var(--ink)}.scale button.chosen{background:var(--ink);color:white}
+    textarea,input{width:100%;border:1px solid #cbd8d5;border-radius:14px;padding:12px;background:white;color:var(--ink);margin:7px 0 14px}
+    textarea{min-height:105px;resize:vertical}.result{padding:16px;background:#eef5f1;border-radius:16px;margin-top:14px;white-space:pre-wrap}
+    .island{min-height:260px;border-radius:24px;background:radial-gradient(ellipse at 50% 55%,#b8d4ad 0 34%,transparent 35%),linear-gradient(#dcecf0 0 65%,#c8e2e5 65%);display:grid;place-items:center;text-align:center;padding:24px}
+    .island .hut{font-size:4rem}.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.pill{background:#f6eddb;border-radius:99px;padding:7px 13px}
+    .notice{font-size:.9rem;background:#fff4e8;border-left:4px solid #d99a67;padding:12px 15px;border-radius:8px;margin-top:18px}
+    footer{padding:28px 0;color:#75868a;text-align:center;font-size:.85rem}
+    @media(max-width:720px){.layout{grid-template-columns:1fr}.nav{display:grid;grid-template-columns:repeat(3,1fr)}.nav button{text-align:center;padding:10px 6px;font-size:.88rem}.hero{padding:25px}.cardgrid{grid-template-columns:1fr}.panel{padding:19px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">🔔 叮咚！<span>我在這</span></div><span class="muted">給心一座可以慢慢整理的小島</span></header>
+  <section class="hero">
+    <div class="eyebrow">WELCOME TO YOUR LITTLE ISLAND</div>
+    <h1>現在的你，<br>值得被好好接住。</h1>
+    <p>不需要立刻變好，也沒有標準答案。先停一下，感受現在的自己；接下來，我們一起找一個讓你更舒心的小步驟。</p>
+    <button onclick="showPanel('checkin')">從今天的心情開始 →</button>
+  </section>
+  <div class="layout">
+    <nav class="nav" aria-label="主要功能">
+      <button class="active" data-panel="checkin">🌤 今日簽到</button>
+      <button data-panel="explore">🔎 自我探索</button>
+      <button data-panel="support">💬 心情陪伴</button>
+      <button data-panel="community">🫶 共鳴交流</button>
+      <button data-panel="island">🏝 我的島嶼</button>
+      <button data-panel="music">🎵 放鬆時刻</button>
+    </nav>
+    <main>
+      <section id="checkin" class="panel active">
+        <h2>今天的你，感覺如何？</h2><p class="muted">用一個詞和一個分數，替此刻留下紀錄。</p>
+        <strong>選一個最接近的心情</strong>
+        <div class="mood" id="moods">
+          <button data-mood="平靜">🌿 平靜</button><button data-mood="開心">☀️ 開心</button><button data-mood="疲憊">🌧 疲憊</button><button data-mood="焦慮">🌪 焦慮</button><button data-mood="難過">💧 難過</button><button data-mood="混亂">☁️ 混亂</button>
+        </div>
+        <strong>現在的心情分數：<span id="scoreLabel">5</span> / 10</strong>
+        <div class="scale" id="scores"></div>
+        <label for="checkinNote">想對今天的自己說什麼？（選填）</label><textarea id="checkinNote" placeholder="例如：今天有點累，但我願意先休息十分鐘。"></textarea>
+        <button onclick="saveCheckin()">保存今天的紀錄</button>
+        <div id="checkinResult" class="result" aria-live="polite">每一種感受都可以先被看見。</div>
+        <div class="stats"><span class="pill">📖 累積紀錄：<b id="recordCount">0</b> 次</span><span class="pill">✨ 小島能量：<b id="coins">0</b></span></div>
+      </section>
+      <section id="explore" class="panel">
+        <h2>認識自己，不急著貼標籤</h2><p class="muted">這是一組日常自我覺察問題，不是心理診斷或經科學驗證的人格測驗。</p>
+        <div class="mini"><h3>此刻的小提問</h3><p id="question">最近有什麼時刻，讓你感到比較自在？</p><textarea id="answer" placeholder="可以寫下一點點就好…"></textarea><button onclick="nextQuestion()">換一個問題</button> <button class="secondary" onclick="saveReflection()">保存想法</button></div>
+        <div id="reflectionResult" class="result" aria-live="polite">你的答案只用來幫助你整理思緒。</div>
+      </section>
+      <section id="support" class="panel">
+        <h2>心情陪伴室</h2><p>有些話可以先寫下來。這個示範頁會提供溫和的整理提示，不會假裝自己是心理師，也不會提供診斷。</p>
+        <label for="feelings">你現在最想說的是…</label><textarea id="feelings" placeholder="不用整理得很完整，想到什麼就寫什麼。"></textarea>
+        <button onclick="respond()">陪我整理一下</button><div id="supportResult" class="result" aria-live="polite">我會先陪你把感受說清楚，再一起想一個小小的照顧行動。</div>
+        <div class="notice"><b>重要提醒：</b>本網站是自我覺察與情緒支持原型，不能取代專業心理諮商、醫療或危機服務。若你或他人正面臨立即危險，請聯絡當地緊急服務或身邊可信任的人；在台灣可撥 119（緊急救援）或 1925（安心專線）。</div>
+      </section>
+      <section id="community" class="panel">
+        <h2>共鳴交流</h2><p class="muted">把經驗分享給彼此，讓支持回到真實的人際連結。</p>
+        <div class="mini"><h3>交流公約</h3><ul><li>尊重不同經驗，不批評、不羞辱。</li><li>不公開他人的個資與故事。</li><li>不提供診斷，也不要求他人揭露隱私。</li><li>遇到危機或傷害風險，優先尋求真人專業協助。</li></ul></div>
+        <p>目前展示的是介面原型，尚未連接真實聊天室、帳號或訊息伺服器。</p>
+      </section>
+      <section id="island" class="panel">
+        <h2>我的小島</h2><p class="muted">每一次照顧自己，都讓小島多一點生氣。</p>
+        <div class="island"><div><div class="hut">🏡 🌳 🐈</div><h3 id="islandName">心光小島</h3><p>今天也替自己留一個位置。</p></div></div>
+        <label for="islandInput">替小島取個名字</label><input id="islandInput" maxlength="20" placeholder="例如：慢慢來島">
+        <button onclick="renameIsland()">命名小島</button>
+        <div class="stats"><span class="pill">🌱 照顧自己的次數：<b id="islandCount">0</b></span><span class="pill">🪙 能量：<b id="islandCoins">0</b></span></div>
+      </section>
+      <section id="music" class="panel">
+        <h2>放鬆時刻</h2><p>不一定要做些什麼。有時候，讓身體慢下來就是一種照顧。</p>
+        <div class="cardgrid"><div class="mini"><h3>🌬 呼吸練習</h3><p>自然吸氣 4 秒、慢慢吐氣 6 秒。重複幾次即可；若不舒服，回到平常呼吸。</p></div><div class="mini"><h3>🌿 感官練習</h3><p>找出眼前 3 個看得到的東西、2 個聽得到的聲音，以及 1 個身體感受。</p></div></div>
+        <p class="muted">此原型未內建音樂播放或串流服務。</p>
+      </section>
+    </main>
+  </div>
+  <footer>叮咚！我在這 · 先接住自己，再慢慢走向彼此。</footer>
+</div>
+<script>
+  const state={mood:"",score:5,records:[],coins:0,reflections:[],islandName:"心光小島"};
+  const questions=["最近有什麼時刻，讓你感到比較自在？","當你感到壓力時，身體通常會出現什麼訊號？","最近有沒有一件小事，是你想感謝自己的？","如果朋友正經歷和你相似的事，你會想對他說什麼？","今天你最需要的是休息、陪伴，還是一些空間？"];
+  let qi=0;
+  function showPanel(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));}
+  document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.panel)));
+  document.querySelectorAll("#moods button").forEach(b=>b.addEventListener("click",()=>{state.mood=b.dataset.mood;document.querySelectorAll("#moods button").forEach(x=>x.classList.toggle("chosen",x===b));}));
+  const scores=document.getElementById("scores");for(let i=1;i<=10;i++){const b=document.createElement("button");b.textContent=i;b.addEventListener("click",()=>{state.score=i;document.getElementById("scoreLabel").textContent=i;scores.querySelectorAll("button").forEach(x=>x.classList.toggle("chosen",x===b));});if(i===5)b.classList.add("chosen");scores.appendChild(b);}
+  function updateStats(){document.getElementById("recordCount").textContent=state.records.length;document.getElementById("coins").textContent=state.coins;document.getElementById("islandCoins").textContent=state.coins;document.getElementById("islandCount").textContent=state.records.length;}
+  function saveCheckin(){if(!state.mood){document.getElementById("checkinResult").textContent="先選一個最接近的心情吧。";return;}state.records.push({date:new Date().toISOString(),mood:state.mood,score:state.score,note:document.getElementById("checkinNote").value});state.coins+=2;document.getElementById("checkinResult").textContent=`已替今天留下紀錄：${state.mood}，${state.score}/10。\n謝謝你願意停下來看看自己。`;document.getElementById("checkinNote").value="";updateStats();}
+  function nextQuestion(){qi=(qi+1)%questions.length;document.getElementById("question").textContent=questions[qi];document.getElementById("answer").value="";}
+  function saveReflection(){const a=document.getElementById("answer").value.trim();if(!a){document.getElementById("reflectionResult").textContent="寫下一點點想法也可以。";return;}state.reflections.push({question:questions[qi],answer:a});document.getElementById("reflectionResult").textContent="已在這個頁面暫存你的想法。謝謝你願意更認識自己。";}
+  function respond(){const t=document.getElementById("feelings").value.trim();const out=document.getElementById("supportResult");if(!t){out.textContent="你可以先從一句話開始：現在最明顯的感受是什麼？";return;}out.textContent="謝謝你願意說出來。\n\n可以試著想想：\n1. 這件事讓你最強烈的感受是什麼？\n2. 現在有什麼是你能掌握的小部分？\n3. 接下來十分鐘，哪一件小事能讓自己舒服一點？\n\n如果你願意，也可以找一位信任的人一起談談。你不必獨自承擔。";}
+  function renameIsland(){const n=document.getElementById("islandInput").value.trim();if(n){state.islandName=n;document.getElementById("islandName").textContent=n;}}
+  updateStats();
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+{
+  "project": {
+    "name": "叮咚！我在這",
+    "tagline": "給心一座可以慢慢整理的小島",
+    "language": "zh-TW",
+    "version": "1.0.0-prototype",
+    "description": "以自我覺察、情緒紀錄、溫和陪伴與小島養成为核心的心理支持網站原型。"
+  },
+  "design": {
+    "style": "溫暖手繪感、柔和自然色系、圓角卡片",
+    "colors": {
+      "ink": "#29485a",
+      "sky": "#dcecf0",
+      "leaf": "#b8d4ad",
+      "cream": "#fbf8ef",
+      "rose": "#efc6bd",
+      "sunshine": "#f4df8c"
+    }
+  },
+  "navigation": [
+    {
+      "id": "checkin",
+      "label": "今日簽到",
+      "purpose": "記錄當下心情與1至10分數"
+    },
+    {
+      "id": "explore",
+      "label": "自我探索",
+      "purpose": "以開放式問題整理感受，不作人格診斷"
+    },
+    {
+      "id": "support",
+      "label": "心情陪伴",
+      "purpose": "提供非診斷式反思提示"
+    },
+    {
+      "id": "community",
+      "label": "共鳴交流",
+      "purpose": "未來可擴充真人交流與內容審核"
+    },
+    {
+      "id": "island",
+      "label": "我的島嶼",
+      "purpose": "以簽到能量累積呈現自我照顧"
+    },
+    {
+      "id": "music",
+      "label": "放鬆時刻",
+      "purpose": "呼吸與感官練習"
+    }
+  ],
+  "mood_options": [
+    "平靜",
+    "開心",
+    "疲憊",
+    "焦慮",
+    "難過",
+    "混亂"
+  ],
+  "score_scale": {
+    "min": 1,
+    "max": 10,
+    "default": 5
+  },
+  "reflection_prompts": [
+    "最近有什麼時刻，讓你感到比較自在？",
+    "當你感到壓力時，身體通常會出現什麼訊號？",
+    "最近有沒有一件小事，是你想感謝自己的？",
+    "如果朋友正經歷和你相似的事，你會想對他說什麼？",
+    "今天你最需要的是休息、陪伴，還是一些空間？"
+  ],
+  "safety": {
+    "is_therapy": false,
+    "diagnosis": false,
+    "ai_role": "自我覺察與一般情緒支持，不宣稱為心理師或醫療服務",
+    "community_requires_moderation": true,
+    "privacy": "心情紀錄與反思內容屬敏感個人資料；正式上線須採最小化蒐集、明確同意、加密、刪除機制及嚴格存取控制。",
+    "taiwan_resources": [
+      {
+        "name": "緊急救援",
+        "number": "119"
+      },
+      {
+        "name": "安心專線",
+        "number": "1925"
+      }
+    ]
+  },
+  "implementation_status": {
+    "frontend": "可直接以瀏覽器開啟的互動式單頁原型",
+    "backend": "尚未串接",
+    "database": "提供 SQLite schema",
+    "authentication": "尚未實作",
+    "real_time_chat": "尚未實作",
+    "ai_api": "尚未串接"
+  }
+}
